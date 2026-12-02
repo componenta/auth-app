@@ -66,6 +66,26 @@ it('supports an explicit CurrentUser subtype requirement', function (): void {
     expect($resolved)->toBe($user);
 });
 
+it('rejects an authenticated identity that fails the explicit attribute type', function (): void {
+    $container = authAppTestContainer();
+    $request = IdentityFixture::request(IdentityFixture::create());
+
+    expect(fn() => $container->call(
+        static fn(#[CurrentUser(\Stringable::class)] IdentityInterface $user): IdentityInterface => $user,
+        [ServerRequestInterface::class => $request],
+    ))->toThrow(ResolutionException::class, 'current authenticated user must be an instance of Stringable');
+});
+
+it('rejects an authenticated identity that fails the declared parameter type', function (): void {
+    $container = authAppTestContainer();
+    $request = IdentityFixture::request(IdentityFixture::create());
+
+    expect(fn() => $container->call(
+        static fn(#[CurrentUser] string $user): string => $user,
+        [ServerRequestInterface::class => $request],
+    ))->toThrow(ResolutionException::class, 'does not satisfy declared parameter type');
+});
+
 it('returns null for a nullable CurrentUser on an anonymous request', function (): void {
     $container = authAppTestContainer();
 

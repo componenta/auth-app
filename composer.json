@@ -33,9 +33,6 @@
             "config-providers": [
                 "Componenta\\Auth\\App\\ConfigProvider"
             ]
-        },
-        "branch-alias": {
-            "dev-auth-3": "2.0.x-dev"
         }
     },
     "config": {

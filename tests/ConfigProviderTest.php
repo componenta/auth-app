@@ -8,6 +8,7 @@ use Componenta\Config\ConfigKey;
 use Componenta\DI\Attribute\Composition\AttributeDefinition;
 use Componenta\DI\Attribute\Composition\Capability\AuthoritativeValueProvider;
 use Componenta\DI\Attribute\Composition\Capability\InvocationOnlyValueProvider;
+use Componenta\DI\Resolver\Attribute\Handler\RequestObjectHandler;
 
 it('registers only the current authenticated user attribute', function (): void {
     $config = (new ConfigProvider())();
@@ -21,6 +22,7 @@ it('registers only the current authenticated user attribute', function (): void 
 
     expect($definition)->toBeInstanceOf(AttributeDefinition::class)
         ->and($definition->attribute)->toBe(CurrentUser::class)
+        ->and($definition->handler)->toBeInstanceOf(RequestObjectHandler::class)
         ->and($definition->capabilities)->toContain(AuthoritativeValueProvider::class)
         ->and($definition->capabilities)->toContain(InvocationOnlyValueProvider::class);
 });

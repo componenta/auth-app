@@ -1,6 +1,6 @@
 # componenta/auth-app
 
-Передача текущего пользователя в параметры вызываемой функции через Componenta Auth 4 и Componenta DI 6.
+Передача текущего пользователя в параметры вызываемой функции через Componenta Auth 4 или 5 и Componenta DI 6.1+.
 
 Единственный источник текущего пользователя — запрос PSR-7. Пакет не сохраняет состояние аутентификации в контейнере, глобальных переменных или локальных данных фибры.
 
@@ -9,9 +9,9 @@
 ## Требования
 
 - PHP 8.5.13+;
-- `componenta/auth` 4.x;
+- `componenta/auth` 4.x или 5.x;
 - `componenta/config` 4.x;
-- `componenta/di` 6.x;
+- `componenta/di` ^6.1.0;
 - PSR-7 2.x.
 
 ## CurrentUser
@@ -41,7 +41,7 @@ public function __invoke(
 
 ## Ограничение областью вызова
 
-`CurrentUser` регистрируется через `AttributeDefinition` в DI 6 с `AuthoritativeValueProvider` и `InvocationOnlyValueProvider`.
+`CurrentUser` регистрируется через `RequestObjectHandler` и `AttributeDefinition` в DI 6.1 с `AuthoritativeValueProvider` и `InvocationOnlyValueProvider`.
 
 Явно переданные аргументы не могут подменить пользователя из запроса. Применять атрибут к параметрам конструктора запрещено: текущее состояние аутентификации относится к одному вызову и не должно сохраняться в объекте, который может обслуживать следующие запросы.
 

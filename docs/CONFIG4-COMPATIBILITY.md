@@ -1,21 +1,24 @@
 # Config 4 and DI 6 compatibility
 
-This package uses the Auth 4 dependency generation: Config 4 and DI 6.
+This package requires Config 4 and DI ^6.1.0.
 PHP 8.5.13 or newer is required by DI 6 and is declared directly by this
 package. The former Config 3 / DI 5 combination is outside this release line.
 
 ## Public behavior
 
 The current PSR-7 request supplies the authenticated identity for each callable
-invocation. The existing parameter-handler contract and
-`getAttributeDefinitions()` provider extension point work with Config 4
-and DI 6; no replacement resolver or compatibility shim is needed.
+invocation. `CurrentUser` implements `ConstrainedRequestObjectSourceInterface`. The optional `type` argument constrains the identity after lookup by `IdentityInterface::class`.
+
+Applications using `ConfigProvider` keep their existing attribute declarations.
+For manual registration, replace `new CurrentUserHandler()` with
+`new \Componenta\DI\Resolver\Attribute\Handler\RequestObjectHandler(subject: 'current authenticated user')`.
+Keep both `AuthoritativeValueProvider` and `InvocationOnlyValueProvider` on the definition.
 
 The contract suite verifies request-only sourcing, authoritative argument
 precedence, missing or malformed request state, nullable and required
 targets, constructor rejection, and reuse across separate requests.
 
-## Verified dependency sources
+## Historical verification with DI 6.0
 
 - Config 4.0.0: `4685e71d86500a7b51f4a773bb3022dd787fba7f`.
 - DI 6 candidate: `e4f19ab9a9f6bd18da85fc52c8d478433a32baec`.

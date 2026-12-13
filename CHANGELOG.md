@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased (3.0.0)
+## Unreleased
+
+- Require `componenta/di` ^6.1.0 and register `#[CurrentUser]` with `RequestObjectHandler`.
+- Remove `CurrentUserHandler`. For manual registration, follow the [migration notes](docs/CONFIG4-COMPATIBILITY.md).
+
+## 3.0.0
 
 - Require Auth 4 and Identity 1.1.1, Config 4 and DI 6.
 - Require PHP 8.5.13 or newer and run CI against PHP 8.5.

@@ -1,6 +1,6 @@
 # componenta/auth-app
 
-Invocation-only authenticated-identity integration between Componenta Auth 4 or 5 and Componenta DI 6.1+.
+Invocation-only authenticated-identity integration between Componenta Auth 5 and Componenta DI 6.1+.
 
 The current PSR-7 request is the only source of the authenticated identity. This package does not keep Fiber-local, request-global or container-retained authentication state.
 
@@ -9,8 +9,8 @@ Authentication sessions are intentionally not part of this package. `#[CurrentSe
 ## Requirements
 
 - PHP 8.5.13+;
-- `componenta/auth` 4.x or 5.x;
-- `componenta/config` 4.x;
+- `componenta/auth` 5.x;
+- `componenta/config ^4.1`;
 - `componenta/di` ^6.1.0;
 - PSR-7 2.x.
 
